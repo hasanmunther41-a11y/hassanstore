@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حسن ستور</title>
+    <link rel="icon" type="image/jpeg" href="C:/Users/hasan/Downloads/1000_F_477303023_KZ36D8YmcO1MhoRZNugXdiQ8NaLkR0h3.jpg">
+    <style>
+        /* Basic Reset and Theme Colors */
+        :root {
+            --ps-blue: #003791;
+            --ps-dark: #1f1f1f;
+            --ps-light: #f5f5f5;
+            --ps-accent: #0072ce;
+            --text-main: #fff;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --success-green: #25D366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            color: var(--text-main);
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(0, 55, 145, 0.8) 0%, rgba(0, 114, 206, 0.8) 100%);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 1.5rem 1rem 3rem 1rem;
+            text-align: center;
+            border-radius: 0 0 25px 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            margin-bottom: 2rem;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .header-search {
+            flex-grow: 0;
+            transition: flex-grow 0.3s ease;
+        }
+
+        .header-search input {
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: none;
+            width: 150px;
+            transition: width 0.3s ease;
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .header-search input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .header-search input:focus {
+            width: 250px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header .site-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid white;
+            object-fit: cover;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            margin-top: 15px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Game Grid Container */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex-grow: 1;
+        }
+
+        /* Individual Game Card Styling */
+        .game-card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(5px);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+        }
+
+        /* Hover effect for interactivity */
+        .game-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Aspect ratio container for game images */
+        .card-image-content {
+            width: 100%;
+            padding-top: 100%;
+            position: relative;
+            background-color: rgba(238, 238, 238, 0.1);
+            overflow: hidden;
+        }
+
+        .game-card img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .game-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .card-details {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .game-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fff;
+            height: 2.8em; /* Approximate for 2 lines */
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;  
+            overflow: hidden;
+            line-height: 1.4;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+        }
+
+        .game-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .buy-button {
+            background-color: var(--ps-accent);
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,114,206,0.3);
+        }
+
+        .buy-button:hover {
+            background-color: var(--ps-blue);
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,55,145,0.4);
+        }
+
+        footer {
+            background-color: rgba(31, 31, 31, 0.8);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--success-green);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.5);
+        }
+
+        .whatsapp-btn svg {
+            width: 20px;
+            height: 20px;
+            margin-left: 10px;
+            fill: white;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-top">
+            <div class="header-search">
+                <input type="search" placeholder="بحث عن لعبة...">
+            </div>
+            <div class="logo-group">
+                <h1>حسن ستور</h1>
+                <img src="C:/Users/hasan/Downloads/1000_F_477303023_KZ36D8YmcO1MhoRZNugXdiQ8NaLkR0h3.jpg" alt="شعار حسن ستور" class="site-logo">
+            </div>
+        </div>
+        <p>أحدث إصدارات ألعاب بلاي ستيشن 5 و 4</p>
+    </header>
+
+    <main class="game-grid">
+        <!-- Game Card 1 -->
+        <article class="game-card">
+            <div class="card-image-content">
+                <img src="C:/Users/hasan/Downloads/god-of-war-ragnarok-original.jpg" alt="غلاف لعبة God of War Ragnarök">
+            </div>
+            <div class="card-details">
+                <h2 class="game-title">God of War Ragnarök</h2>
+                <div class="card-footer">
+                    <span class="game-price">69.99$</span>
+                    <button class="buy-button">اشترِ الآن</button>
+                </div>
+            </div>
+        </article>
+
+        <!-- Game Card 2 -->
+        <article class="game-card">
+            <div class="card-image-content">
+                <img src="C:/Users/hasan/Downloads/download.webp" alt="غلاف لعبة Horizon Forbidden West">
+            </div>
+            <div class="card-details">
+                <h2 class="game-title">Horizon Forbidden West</h2>
+                <div class="card-footer">
+                    <span class="game-price">49.99$</span>
+                    <button class="buy-button">اشترِ الآن</button>
+                </div>
+            </div>
+        </article>
+
+        <!-- Game Card 3 -->
+        <article class="game-card">
+            <div class="card-image-content">
+                <img src="C:/Users/hasan/Downloads/e66c4ae18c5d8e3986a24599b293162a6f5c9eba22968d2c.avif" alt="غلاف لعبة Marvel's Spider-Man 2">
+            </div>
+            <div class="card-details">
+                <h2 class="game-title">Marvel's Spider-Man 2 - النسخة القياسية</h2>
+                <div class="card-footer">
+                    <span class="game-price">69.99$</span>
+                    <button class="buy-button">اشترِ الآن</button>
+                </div>
+            </div>
+        </article>
+
+        <!-- Game Card 4 -->
+        <article class="game-card">
+            <div class="card-image-content">
+                <img src="C:/Users/hasan/Downloads/y4liLwBLXmhWHIvakDIMG1T1.avif" alt="غلاف لعبة Gran Turismo 7">
+            </div>
+            <div class="card-details">
+                <h2 class="game-title">Gran Turismo 7</h2>
+                <div class="card-footer">
+                    <span class="game-price">59.99$</span>
+                    <button class="buy-button">اشترِ الآن</button>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 حسن ستور</p>
+        <a href="https://wa.me/XXXXXXXXXXX" class="whatsapp-btn" target="_blank">
+            تواصل معنا عبر واتساب
+            <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.1-115.1-65-157.1zM224 438.1c-33.1 0-65.6-8.9-94.1-25.7l-6.7-4-69.7 18.3 18.6-68-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 54 81.2 54 130.4 0 101.8-82.9 184.6-184.7 184.6zm102.1-139.3c-5.6-2.8-33.1-16.3-38.3-18.2-5.1-1.9-8.9-2.8-12.7 2.8-3.8 5.6-14.6 18.2-17.9 22-3.3 3.8-6.6 4.2-12.2 1.4-5.6-2.8-23.7-8.7-45.1-27.8-16.6-14.8-27.8-33.2-31-38.9-3.3-5.6-.4-8.6 2.4-11.4 2.5-2.5 5.6-6.6 8.4-9.9 2.8-3.3 3.8-5.6 5.6-9.4 1.9-3.8.9-7.1-.5-9.9-1.4-2.8-12.7-30.6-17.4-41.9-4.6-11.2-9.2-9.7-12.7-9.9-3.3-.2-7.1-.2-10.8-.2-3.8 0-9.9 1.4-15.1 7.1-5.1 5.6-19.8 19.3-19.8 47.1 0 27.8 20.2 54.7 23 58.4 2.8 3.8 39.8 60.7 96.4 85.1 13.5 5.8 24 9.3 32.1 11.9 13.5 4.3 25.8 3.7 35.5 2.3 10.8-1.6 33.1-13.5 37.7-26.6 4.7-13.1 4.7-24.3 3.3-26.6-1.4-2.3-5.2-3.8-10.8-6.6z"/></svg>
+        </a>
+    </footer>
+
+</body>
+</html>
